@@ -27,4 +27,3 @@ Looking for the clean standalone MonkeOS custom page template? Check out [MonkeO
 ## Credits
 
 - Original **WhoIsTalking** concept by **The-Graze**
-- Unity 6 port, platform badges & MonkeOS integration by **brady55435**
