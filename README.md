@@ -52,4 +52,3 @@
 ## Credits
 
 - Original **WhoIsTalking** concept by **The-Graze**
-- MonkeOS custom page integration by **brady55435**
