@@ -1,6 +1,6 @@
 # WhoIsTalking — MonkeOS Custom Page Template
 
-A working Gorilla Tag **WhoIsTalking** mod and **MonkeOS custom page template** showing how third-party mods can register their own interactive screen inside [MonkeOS](https://github.com/brady55435/MonkeOS).
+**MonkeOS custom page template** from my **WhoIsTalking** mod showing how third-party mods can register their own interactive screen inside [MonkeOS](https://github.com/brady55435/MonkeOS).
 
 ## How to Make a MonkeOS Custom Page
 
