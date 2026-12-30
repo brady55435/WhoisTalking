@@ -6,7 +6,7 @@ using GorillaComputer.Models;
 
 namespace WhoIsTalking
 {
-    [BepInPlugin("com.brady.whoistalking", "WhoIsTalking", "1.1.0")]
+    [BepInPlugin("com.brady.whoistalking", "WhoIsTalking", "1.0.0")]
     [BepInDependency("com.brady.monkeos", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
