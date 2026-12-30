@@ -2,13 +2,10 @@ using GorillaComputer.Behaviours;
 using GorillaComputer.Models;
 using System.Text;
 
-namespace WhoIsTalkingTemplate
+namespace WhoIsTalking
 {
     /// <summary>
-    /// Example MonkeOS custom screen.
-    /// Any MonoBehaviour inheriting ComputerScreen with [ComputerCustomScreen]
-    /// (in an assembly marked [assembly: ComputerScannable]) is automatically
-    /// discovered and added to the MonkeOS / CI menu.
+    /// MonkeOS settings screen for WhoIsTalking.
     /// </summary>
     [ComputerCustomScreen]
     public class WhoIsTalkingScreen : ComputerScreen

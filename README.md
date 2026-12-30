@@ -20,10 +20,6 @@ Floating nametags, voice speaker icons, platform badges (`(steam)`, `(quest)`, `
    dotnet build -c Release
    ```
 
-## MonkeOS Page Template
-
-Looking for the clean standalone MonkeOS custom page template? Check out [MonkeOS-template-](https://github.com/brady55435/MonkeOS-template-).
-
 ## Credits
 
 - Original **WhoIsTalking** concept by **The-Graze**
