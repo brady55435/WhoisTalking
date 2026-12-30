@@ -1,44 +1,19 @@
-# WhoIsTalking — MonkeOS Custom Page Template
+# WhoIsTalking + GorillaOptimizer
 
-**MonkeOS custom page template** from my **WhoIsTalking** mod showing how third-party mods can register their own interactive screen inside [MonkeOS](https://github.com/brady55435/MonkeOS).
+A combined Gorilla Tag **WhoIsTalking + GorillaOptimizer** mod in one DLL (`WhoIsTalking.dll`) with built-in [MonkeOS](https://github.com/brady55435/MonkeOS) screens.
 
-## How to Make a MonkeOS Custom Page
+## Features
 
-1. **Mark your assembly as scannable** in `Plugin.cs`:
-   ```csharp
-   using GorillaComputer.Models;
-
-   [assembly: ComputerScannable]
-   ```
-
-2. **Create a class inheriting `ComputerScreen`** with `[ComputerCustomScreen]`:
-   ```csharp
-   using GorillaComputer.Behaviours;
-   using GorillaComputer.Models;
-
-   [ComputerCustomScreen]
-   public class MyScreen : ComputerScreen
-   {
-       public override string Title => "My Mod";
-       public override string Summary => "[1] Toggle Something";
-
-       public override string GetContent()
-       {
-           return "Hello from my custom MonkeOS page!";
-       }
-
-       public override void ProcessScreen(KeyBinding key)
-       {
-           if (key == KeyBinding.one)
-           {
-               // Handle key press, then refresh the screen:
-               UpdateScreen();
-           }
-       }
-   }
-   ```
-
-3. **Reference `MonkeOS.dll`** in your `.csproj` and drop your compiled `.dll` into `BepInEx\plugins\`. MonkeOS will automatically discover your `[ComputerCustomScreen]` and add it to the menu (and to the Computer Interface `Mods` / sidebar!).
+- **WhoIsTalking (`WhoIsTalking` screen):**
+  - Floating nametags above players
+  - Animated voice speaker icon when talking
+  - `(steam)` badge & live player Hz/FPS display
+  - Adjustable tag size (`Small`, `Normal`, `Large`)
+- **GorillaOptimizer (`Optimizer` screen + `F6` overlay):**
+  - `ULTRA`, `BALANCED`, and `DEFAULT` FPS presets
+  - Toggle shadows, MSAA anti-aliasing, reflections/soft particles, 2-bone skinning, particle caps, and VSync
+  - Adjustable XR render scale, LOD bias, and texture quality
+  - Live FPS / frame-time counter & `F1` WalkSim toggle
 
 ## Building
 
@@ -49,6 +24,11 @@
    dotnet build -c Release
    ```
 
+## MonkeOS Page Template
+
+Looking for the clean standalone MonkeOS custom page template? Check out [MonkeOS-template-](https://github.com/brady55435/MonkeOS-template-).
+
 ## Credits
 
 - Original **WhoIsTalking** concept by **The-Graze**
+- **GorillaOptimizer** & MonkeOS integration by **brady55435**
