@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 // miss the old whoistalking mod
-namespace WhoIsTalkingTemplate
+namespace WhoIsTalking
 {
     public class WhoIsTalkingManager : MonoBehaviour
     {
