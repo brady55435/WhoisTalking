@@ -6,15 +6,13 @@ using GorillaComputer.Models;
 
 namespace WhoIsTalkingTemplate
 {
-    [BepInPlugin("com.brady.whoistalking", "WhoIsTalking + GorillaOptimizer", "1.1.0")]
+    [BepInPlugin("com.brady.whoistalking", "WhoIsTalking", "1.1.0")]
     [BepInDependency("com.brady.monkeos", BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
         private void Awake()
         {
-            // Starts both the WhoIsTalking indicator manager and GorillaOptimizer in one DLL.
             gameObject.AddComponent<WhoIsTalkingManager>();
-            gameObject.AddComponent<GorillaOptimizerManager>().Initialize(Config, Logger);
         }
     }
 }

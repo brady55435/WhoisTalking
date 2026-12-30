@@ -1,4 +1,7 @@
-﻿using Photon.Voice.PUN;
+﻿using Photon.Pun;
+using Photon.Realtime;
+using Photon.Voice.PUN;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -176,12 +179,34 @@ namespace WhoIsTalkingTemplate
             }
             string hexColor = ColorUtility.ToHtmlStringRGB(rigColor);
 
-            bool isSteam = false;
+            string platformTag = "";
             if (WhoIsTalkingManager.ShowPlatformBadge)
             {
+                bool isSteam = false;
                 try { isSteam = _rig.IsItemAllowed("S. FIRST LOGIN"); } catch { isSteam = false; }
+
+                if (isSteam)
+                {
+                    platformTag = " <color=#66CCFF>(steam)</color>";
+                }
+                else
+                {
+                    Player photonPlayer = FindPhotonPlayer(_rig);
+                    string officialPlatform = GetOfficialPlatform(photonPlayer);
+                    if (!string.IsNullOrEmpty(officialPlatform))
+                    {
+                        string color = GetPlatformColorHex(officialPlatform);
+                        platformTag = $" <color=#{color}>({officialPlatform.ToLowerInvariant()})</color>";
+                    }
+                    else
+                    {
+                        bool hasExtraProps = HasExtraCustomProperties(photonPlayer);
+                        platformTag = hasExtraProps
+                            ? " <color=#A6FF96>(quest link)</color>"
+                            : " <color=#FFD580>(quest)</color>";
+                    }
+                }
             }
-            string steamTag = isSteam ? " <color=#66CCFF>(steam)</color>" : "";
 
             int hz = 0;
             if (WhoIsTalkingManager.ShowHz && _fpsField != null)
@@ -191,7 +216,7 @@ namespace WhoIsTalkingTemplate
             bool showHzLine = WhoIsTalkingManager.ShowHz && hz > 0;
             string hzLine = showHzLine ? $"<size=72%><color=#FFFFFF>{hz}Hz</color></size>\n" : "";
 
-            _label.text = $"{hzLine}<color=#{hexColor}>{playerName}</color>{steamTag}";
+            _label.text = $"{hzLine}<color=#{hexColor}>{playerName}</color>{platformTag}";
 
             if (_loudness == null)
             {
@@ -315,6 +340,84 @@ namespace WhoIsTalkingTemplate
             tex.Apply();
 
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+
+        private static readonly string[] VanillaKeys =
+        [
+            "didTutorial", "giftDeploy", "ghostReactorDepth",
+            "ghostReactorShiftStarted", "GRShiftGoodKD", "scheduledEventState",
+            "mothershipId", "platform", "gtfcExpirationTime"
+        ];
+
+        private static readonly string[] PcModSignatures =
+        [
+            "monke", "utilla", "gorillalib", "gorillashirt", "gorillacosmetic",
+            "customcosmetic", "yizzi", "walksim", "bananaos", "computerinterface",
+            "bark", "grate", "bepinex", "hamburbur", "iimenu", "modmenu", "stupid",
+            "cheat", "genesis", "elux", "shiba", "obsidian", "violet", "voidmenu",
+            "prism", "whoistalking", "chillinz", "cammod", "gtagmod", "mods"
+        ];
+
+        private static Player FindPhotonPlayer(VRRig rig)
+        {
+            if (!PhotonNetwork.InRoom || rig?.Creator == null) return null;
+            var creator = rig.Creator;
+            foreach (var p in PhotonNetwork.PlayerList)
+            {
+                if (p != null && (p.UserId == creator.UserId || p.ActorNumber == creator.ActorNumber))
+                    return p;
+            }
+            return null;
+        }
+
+        private static string GetOfficialPlatform(Player photonPlayer)
+        {
+            if (photonPlayer?.CustomProperties == null) return null;
+            if (photonPlayer.CustomProperties.TryGetValue("platform", out object val) && val != null)
+            {
+                string s = val.ToString().Trim();
+                return string.IsNullOrEmpty(s) ? null : s;
+            }
+            return null;
+        }
+
+        private static string GetPlatformColorHex(string platform)
+        {
+            if (string.IsNullOrEmpty(platform)) return "FFD580";
+            string lower = platform.ToLowerInvariant();
+            if (lower.Contains("steam")) return "66CCFF";
+            if (lower.Contains("pc") || lower.Contains("link") || lower.Contains("oculus")) return "A6FF96";
+            if (lower.Contains("sony") || lower.Contains("ps") || lower.Contains("playstation")) return "C5A3FF";
+            return "FFD580";
+        }
+
+        private static bool IsVanillaKey(string key)
+        {
+            foreach (string vk in VanillaKeys)
+            {
+                if (string.Equals(key, vk, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool HasExtraCustomProperties(Player photonPlayer)
+        {
+            if (photonPlayer?.CustomProperties == null || photonPlayer.CustomProperties.Count == 0)
+                return false;
+
+            foreach (var keyObj in photonPlayer.CustomProperties.Keys)
+            {
+                if (keyObj is not string key || string.IsNullOrEmpty(key) || IsVanillaKey(key)) continue;
+
+                string keyLower = key.ToLowerInvariant();
+                foreach (string sig in PcModSignatures)
+                {
+                    if (keyLower.Contains(sig))
+                        return true;
+                }
+            }
+            return false;
         }
     }
 }

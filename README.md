@@ -1,19 +1,15 @@
-# WhoIsTalking + GorillaOptimizer
+# WhoIsTalking
 
-A combined Gorilla Tag **WhoIsTalking + GorillaOptimizer** mod in one DLL (`WhoIsTalking.dll`) with built-in [MonkeOS](https://github.com/brady55435/MonkeOS) screens.
+Floating nametags, voice speaker icons, platform badges (`(steam)`, `(quest)`, `(quest link)`), and live Hz/FPS display for Gorilla Tag — with a built-in [MonkeOS](https://github.com/brady55435/MonkeOS) settings screen.
 
 ## Features
 
-- **WhoIsTalking (`WhoIsTalking` screen):**
-  - Floating nametags above players
-  - Animated voice speaker icon when talking
-  - `(steam)` badge & live player Hz/FPS display
-  - Adjustable tag size (`Small`, `Normal`, `Large`)
-- **GorillaOptimizer (`Optimizer` screen + `F6` overlay):**
-  - `ULTRA`, `BALANCED`, and `DEFAULT` FPS presets
-  - Toggle shadows, MSAA anti-aliasing, reflections/soft particles, 2-bone skinning, particle caps, and VSync
-  - Adjustable XR render scale, LOD bias, and texture quality
-  - Live FPS / frame-time counter & `F1` WalkSim toggle
+- **Floating Nametags** above players (auto-positioned above hats)
+- **Voice Speaker Icon** that animates when a player is talking
+- **Platform Badges** (`(steam)`, `(quest)`, `(quest link)`, etc.)
+- **Live Hz / FPS** readout above each player
+- **Tag Size Presets** (`Small`, `Normal`, `Large`)
+- **MonkeOS Integration** (`WhoIsTalking` screen in both MonkeOS and CI themes)
 
 ## Building
 
@@ -31,4 +27,4 @@ Looking for the clean standalone MonkeOS custom page template? Check out [MonkeO
 ## Credits
 
 - Original **WhoIsTalking** concept by **The-Graze**
-- **GorillaOptimizer** & MonkeOS integration by **brady55435**
+- Unity 6 port, platform badges & MonkeOS integration by **brady55435**

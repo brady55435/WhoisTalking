@@ -29,7 +29,7 @@ namespace WhoIsTalkingTemplate
             sb.AppendLine("<color=#ed6540>WhoIsTalking Settings</color>").AppendLine();
             sb.AppendLine($"  [1] Floating Nametags:  {ToggleStr(WhoIsTalkingManager.TagsEnabled)}");
             sb.AppendLine($"  [2] Voice Speaker Icon: {ToggleStr(WhoIsTalkingManager.VoiceIconEnabled)}");
-            sb.AppendLine($"  [3] (steam) Badge:      {ToggleStr(WhoIsTalkingManager.ShowPlatformBadge)}");
+            sb.AppendLine($"  [3] Platform Badge:     {ToggleStr(WhoIsTalkingManager.ShowPlatformBadge)}");
             sb.AppendLine($"  [4] Tag Size:           <color=#66CCFF>{WhoIsTalkingManager.CurrentScaleName}</color>");
             sb.AppendLine($"  [5] Player Hz/FPS:      {ToggleStr(WhoIsTalkingManager.ShowHz)}");
             sb.AppendLine();
