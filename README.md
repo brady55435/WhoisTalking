@@ -1,3 +1,4 @@
+<img width="1918" height="1079" alt="Screenshot 2026-12-24 095252" src="https://github.com/user-attachments/assets/116e0545-052a-48db-937c-69f8f2813d6f" />
 # WhoIsTalking
 
 Floating nametags, voice speaker icons, platform badges (`(steam)`, `(quest)`, `(quest link)`), and live Hz/FPS display for Gorilla Tag — with a built-in [MonkeOS](https://github.com/brady55435/MonkeOS) settings screen.
