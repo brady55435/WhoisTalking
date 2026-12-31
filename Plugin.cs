@@ -1,7 +1,7 @@
 using BepInEx;
 using GorillaComputer.Models;
 
-// Required so MonkeOS scans this assembly for [ComputerCustomScreen] pages.
+// Required so MonkeOS scans this assembly for [ComputerCustomScreen] 
 [assembly: ComputerScannable]
 
 namespace WhoIsTalking
