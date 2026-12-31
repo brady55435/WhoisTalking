@@ -128,7 +128,7 @@ namespace WhoIsTalking
             return best;
         }
 
-        private void LateUpdate()
+        private void LateUpdate() 
         {
             if (!WhoIsTalkingManager.TagsEnabled || _rig == null || !_rig.gameObject.activeInHierarchy)
             {
@@ -162,13 +162,13 @@ namespace WhoIsTalking
                 }
             }
 
-            string playerName = _rig.playerNameVisible;
+            string playerName = _rig.playerNameVisible; //gets player name 
             if (string.IsNullOrEmpty(playerName))
             {
                 playerName = _rig.Creator?.NickName ?? "Gorilla";
             }
 
-            Color rigColor = _rig.playerColor;
+            Color rigColor = _rig.playerColor; //checks there color code 
             if (rigColor.maxColorComponent < 0.35f)
             {
                 rigColor = Color.Lerp(rigColor, Color.white, 0.78f);
@@ -179,7 +179,7 @@ namespace WhoIsTalking
             }
             string hexColor = ColorUtility.ToHtmlStringRGB(rigColor);
 
-            string platformTag = "";
+            string platformTag = ""; //platform fall back if photon doesn't give out 
             if (WhoIsTalkingManager.ShowPlatformBadge)
             {
                 bool isSteam = false;
@@ -187,11 +187,11 @@ namespace WhoIsTalking
 
                 if (isSteam)
                 {
-                    platformTag = " <color=#66CCFF>(steam)</color>";
+                    platformTag = " <color=#66CCFF>(steam)</color>"; 
                 }
                 else
                 {
-                    Player photonPlayer = FindPhotonPlayer(_rig);
+                    Player photonPlayer = FindPhotonPlayer(_rig); //finds player rigs and puts nametag ontop 
                     string officialPlatform = GetOfficialPlatform(photonPlayer);
                     if (!string.IsNullOrEmpty(officialPlatform))
                     {
@@ -209,7 +209,7 @@ namespace WhoIsTalking
             }
 
             int hz = 0;
-            if (WhoIsTalkingManager.ShowHz && _fpsField != null)
+            if (WhoIsTalkingManager.ShowHz && _fpsField != null) 
             {
                 try { hz = (int)_fpsField.GetValue(_rig); } catch { hz = 0; }
             }
@@ -373,7 +373,7 @@ namespace WhoIsTalking
         private static string GetOfficialPlatform(Player photonPlayer)
         {
             if (photonPlayer?.CustomProperties == null) return null;
-            if (photonPlayer.CustomProperties.TryGetValue("platform", out object val) && val != null)
+            if (photonPlayer.CustomProperties.TryGetValue("platform", out object val) && val != null) //checks custom props for platform
             {
                 string s = val.ToString().Trim();
                 return string.IsNullOrEmpty(s) ? null : s;
@@ -385,9 +385,9 @@ namespace WhoIsTalking
         {
             if (string.IsNullOrEmpty(platform)) return "FFD580";
             string lower = platform.ToLowerInvariant();
-            if (lower.Contains("steam")) return "66CCFF";
-            if (lower.Contains("pc") || lower.Contains("link") || lower.Contains("oculus")) return "A6FF96";
-            if (lower.Contains("sony") || lower.Contains("ps") || lower.Contains("playstation")) return "C5A3FF";
+            if (lower.Contains("steam")) return "66CCFF"; // prob the only officl tag 
+            if (lower.Contains("pc") || lower.Contains("link") || lower.Contains("oculus")) return "A6FF96"; // just to detect questlink players
+            if (lower.Contains("sony") || lower.Contains("ps") || lower.Contains("playstation")) return "C5A3FF"; //not posible but hey, you never know they might at psvr to crosplatform one day 
             return "FFD580";
         }
 
@@ -401,7 +401,7 @@ namespace WhoIsTalking
             return false;
         }
 
-        private static bool HasExtraCustomProperties(Player photonPlayer)
+        private static bool HasExtraCustomProperties(Player photonPlayer) //just ignors every other prop
         {
             if (photonPlayer?.CustomProperties == null || photonPlayer.CustomProperties.Count == 0)
                 return false;
