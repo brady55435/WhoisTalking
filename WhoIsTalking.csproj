@@ -8,7 +8,7 @@
     <BepInExAssemblyPath>$(GamePath)\BepInEx\core</BepInExAssemblyPath>
     <PluginsPath>$(GamePath)\BepInEx\plugins</PluginsPath>
   </PropertyGroup>
-
+    <!-- Might need to fix refs later -->
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(BepInExAssemblyPath)\0Harmony.dll</HintPath>
