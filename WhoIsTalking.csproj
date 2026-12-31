@@ -19,6 +19,7 @@
     <Reference Include="BepInEx">
       <HintPath>$(BepInExAssemblyPath)\BepInEx.dll</HintPath>
     </Reference>
+    <!-- If You don't have MonkeOS in ur dlls and don't like it sadly you have to remove it from refs under this line-->
     <Reference Include="MonkeOS">
       <HintPath>$(PluginsPath)\MonkeOS\MonkeOS.dll</HintPath>
     </Reference>
